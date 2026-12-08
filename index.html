@@ -3592,121 +3592,177 @@
           </div>
         ` : `
           <div class="card" style="border:2px solid var(--electric-blue); margin-bottom:1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border-color);">
+              <div>
+                <h3 style="font-size:1.1rem; color:var(--electric-blue);">🛠️ Panel Mode Guru Aktif</h3>
+                <p style="font-size:0.78rem; color:var(--text-secondary);">Setiap perubahan atau penambahan data langsung tersimpan otomatis di perangkat ini dan tetap terbaca saat dibuka di lain hari.</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                <span class="badge badge-green">💾 Tersimpan Otomatis</span>
+                <button class="btn btn-outline btn-sm" onclick="lockGuruMode()">🔒 Kunci Mode Guru</button>
+              </div>
+            </div>
+
             <!-- 1. EDIT PROFIL, URL FOTO & PIN -->
             <div class="materi-block">
               <h4>1. Edit Profil Guru, Link URL Foto &amp; Ganti PIN</h4>
               <div class="grid-2" style="margin-top:0.5rem;">
                 <div>
                   <label style="font-size:0.78rem;">Nama Guru 1:</label>
-                  <input type="text" id="editGuruName1" value="${escapeHtml(t.name)}" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                  <input type="text" id="editGuruName1" value="${escapeHtml(t.name)}" oninput="autoSyncGuruProfile()" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 </div>
                 <div>
                   <label style="font-size:0.78rem;">Link URL Foto Guru 1:</label>
-                  <input type="url" id="editGuruPhotoUrl1" placeholder="https://contoh.com/foto-guru-1.jpg" value="${escapeHtml(t.photoDataUrl || '')}" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                  <input type="url" id="editGuruPhotoUrl1" placeholder="https://contoh.com/foto-guru-1.jpg" value="${escapeHtml(t.photoDataUrl || '')}" oninput="autoSyncGuruProfile()" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 </div>
                 <div>
                   <label style="font-size:0.78rem;">Nama Guru 2:</label>
-                  <input type="text" id="editGuruName2" value="${escapeHtml(t.coTeacherName || 'Anggara Restu Aji, S.Ak')}" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                  <input type="text" id="editGuruName2" value="${escapeHtml(t.coTeacherName || 'Anggara Restu Aji, S.Ak')}" oninput="autoSyncGuruProfile()" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 </div>
                 <div>
                   <label style="font-size:0.78rem;">Link URL Foto Guru 2:</label>
-                  <input type="url" id="editGuruPhotoUrl2" placeholder="https://contoh.com/foto-guru-2.jpg" value="${escapeHtml(t.coTeacherPhotoUrl || '')}" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                  <input type="url" id="editGuruPhotoUrl2" placeholder="https://contoh.com/foto-guru-2.jpg" value="${escapeHtml(t.coTeacherPhotoUrl || '')}" oninput="autoSyncGuruProfile()" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 </div>
                 <div>
                   <label style="font-size:0.78rem;">Deskripsi Profil:</label>
-                  <textarea id="editGuruDesc" rows="3" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">${escapeHtml(t.deskripsi)}</textarea>
+                  <textarea id="editGuruDesc" rows="3" oninput="autoSyncGuruProfile()" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">${escapeHtml(t.deskripsi)}</textarea>
                 </div>
                 <div>
                   <label style="font-size:0.78rem;">Motivasi Mengajar:</label>
-                  <textarea id="editGuruMotivasi" rows="3" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">${escapeHtml(t.motivasi)}</textarea>
+                  <textarea id="editGuruMotivasi" rows="3" oninput="autoSyncGuruProfile()" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">${escapeHtml(t.motivasi)}</textarea>
                 </div>
                 <div>
                   <label style="font-size:0.78rem;">Visi Pembelajaran:</label>
-                  <textarea id="editGuruVisi" rows="2" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">${escapeHtml(t.visi)}</textarea>
+                  <textarea id="editGuruVisi" rows="2" oninput="autoSyncGuruProfile()" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">${escapeHtml(t.visi)}</textarea>
                 </div>
                 <div>
-                  <label style="font-size:0.78rem;">Ubah PIN Guru Baru:</label>
-                  <input type="text" id="editGuruPin" value="${escapeHtml(appState.guruPin)}" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                  <label style="font-size:0.78rem;">PIN Guru (Otomatis Tersimpan):</label>
+                  <input type="text" id="editGuruPin" value="${escapeHtml(appState.guruPin)}" oninput="autoSyncGuruProfile()" style="width:100%; padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 </div>
               </div>
-              <button class="btn btn-primary btn-sm" onclick="saveGuruProfileChanges()">💾 Simpan Perubahan Profil, Foto &amp; PIN</button>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+                <span id="autoSaveGuruStatus" style="font-size:0.78rem; color:var(--success); font-weight:600;">✓ Tersimpan otomatis ke memori perangkat</span>
+                <button class="btn btn-primary btn-sm" onclick="saveGuruProfileChanges()">💾 Simpan &amp; Perbarui Tampilan</button>
+              </div>
             </div>
 
             <!-- 2. EDIT LINK GOOGLE DRIVE ADMINISTRASI -->
             <div class="materi-block">
-              <h4>2. Konfigurasi Tautan Google Drive Administrasi</h4>
+              <h4>2. Konfigurasi Tautan Google Drive Administrasi (Otomatis Tersimpan)</h4>
               <div class="grid-3" style="margin-top:0.5rem;">
                 ${ADMIN_META.map(m => `
                   <div>
                     <label style="font-size:0.76rem; font-weight:600;">${m.title}:</label>
-                    <input type="url" id="adminUrl_${m.key}" placeholder="https://drive.google.com/..." value="${escapeHtml(appState.administrasi[m.key] || '')}" style="width:100%; padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary); font-size:0.8rem;" />
+                    <input type="url" id="adminUrl_${m.key}" placeholder="https://drive.google.com/..." value="${escapeHtml(appState.administrasi[m.key] || '')}" oninput="autoSyncAdminDrive('${m.key}', this.value)" style="width:100%; padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary); font-size:0.8rem;" />
                   </div>
                 `).join("")}
               </div>
-              <button class="btn btn-primary btn-sm" onclick="saveAdminDriveLinks()">💾 Simpan Semua Tautan Drive</button>
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+                <span id="autoSaveDriveStatus" style="font-size:0.78rem; color:var(--success); font-weight:600;">✓ Setiap perubahan link drive langsung tersimpan</span>
+                <button class="btn btn-primary btn-sm" onclick="saveAdminDriveLinks()">💾 Simpan &amp; Cek Administrasi</button>
+              </div>
             </div>
 
-            <!-- 3. TAMBAH PENGUMUMAN -->
+            <!-- 3. TAMBAH & KELOLA PENGUMUMAN -->
             <div class="materi-block">
-              <h4>3. Tambah Pengumuman Baru</h4>
-              <div class="grid-2" style="margin-top:0.5rem;">
+              <h4>3. Tambah &amp; Kelola Pengumuman</h4>
+              <div class="grid-2" style="margin-top:0.5rem; margin-bottom:0.5rem;">
                 <input type="text" id="newAnnTitle" placeholder="Judul Pengumuman" style="padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 <input type="text" id="newAnnBody" placeholder="Isi pesan pengumuman..." style="padding:0.5rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
               </div>
-              <button class="btn btn-primary btn-sm" onclick="addNewAnnouncement()">📢 Publikasikan Pengumuman</button>
+              <button class="btn btn-primary btn-sm" onclick="addNewAnnouncement()">📢 Publikasikan &amp; Simpan Pengumuman</button>
+              <div style="margin-top:0.85rem;">
+                ${appState.announcements.map(ann => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.55rem 0.75rem; background:var(--bg-main); border-radius:6px; margin-bottom:0.4rem; font-size:0.82rem;">
+                    <div><strong>${escapeHtml(ann.title)}</strong> <span style="color:var(--text-muted);">(${escapeHtml(ann.date)})</span></div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteAnnouncementItem('${ann.id}')">Hapus</button>
+                  </div>
+                `).join("")}
+              </div>
             </div>
 
-            <!-- 4. TAMBAH DOKUMENTASI FOTO / VIDEO -->
+            <!-- 4. TAMBAH & KELOLA DOKUMENTASI FOTO / VIDEO -->
             <div class="materi-block">
-              <h4>4. Unggah Dokumentasi Kegiatan Baru</h4>
-              <div class="grid-3" style="margin-top:0.5rem;">
+              <h4>4. Unggah Dokumentasi Kegiatan Baru (Otomatis Tersimpan)</h4>
+              <div class="grid-3" style="margin-top:0.5rem; margin-bottom:0.5rem;">
                 <input type="text" id="docTitle" placeholder="Judul Kegiatan" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 <select id="docCategory" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">
                   ${DOC_CATEGORIES.filter(c => c !== "Semua").map(c => `<option value="${c}">${c}</option>`).join("")}
                 </select>
                 <input type="date" id="docDate" value="${new Date().toISOString().slice(0,10)}" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 <select id="docMediaType" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">
-                  <option value="image">Foto (Gambar Lokal / URL)</option>
+                  <option value="image">Foto (Upload File / Link URL)</option>
                   <option value="video">Video (URL MP4)</option>
                 </select>
-                <input type="file" id="docFileInput" accept="image/*" style="padding:0.4rem; font-size:0.78rem;" />
-                <input type="url" id="docUrlInput" placeholder="Atau tempel URL Foto/Video" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                <input type="file" id="docFileInput" accept="image/*" onchange="handleDocFileAutoUpload(this)" style="padding:0.4rem; font-size:0.78rem;" />
+                <input type="url" id="docUrlInput" placeholder="Atau tempel Link URL Foto/Video" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
               </div>
               <input type="text" id="docDesc" placeholder="Deskripsi singkat kegiatan..." style="width:100%; padding:0.45rem; margin-bottom:0.6rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
-              <button class="btn btn-primary btn-sm" onclick="addDokumentasiItem()">📸 Tambahkan ke Galeri</button>
+              <button class="btn btn-primary btn-sm" onclick="addDokumentasiItem()">📸 Simpan Otomatis ke Galeri</button>
+              <div style="margin-top:0.85rem;">
+                ${appState.dokumentasi.map(dok => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.5rem 0.75rem; background:var(--bg-main); border-radius:6px; margin-bottom:0.4rem; font-size:0.82rem;">
+                    <div><strong>${escapeHtml(dok.title)}</strong> <span class="badge badge-blue">${escapeHtml(dok.category)}</span></div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteDokumentasiItem('${dok.id}')">Hapus</button>
+                  </div>
+                `).join("")}
+              </div>
             </div>
 
             <!-- 5. TAMBAH SOAL KE BANK SOAL -->
             <div class="materi-block">
-              <h4>5. Tambah Soal Latihan Baru ke Bank Soal</h4>
-              <div class="grid-2" style="margin-top:0.5rem;">
-                <div>
-                  <label style="font-size:0.76rem;">Pilih Bab Tujuan:</label>
-                  <select id="newQBab" style="width:100%; padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">
-                    ${getAllChapters().map(c => `<option value="${c.id}">Kelas ${c.kelas} - ${c.babNum}: ${c.title}</option>`).join("")}
-                  </select>
-                </div>
-                <div>
-                  <label style="font-size:0.76rem;">Pertanyaan Soal:</label>
-                  <input type="text" id="newQText" placeholder="Tulis pertanyaan soal..." style="width:100%; padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
-                </div>
+              <h4>5. Tambah Soal Latihan Baru ke Bank Soal (Otomatis Tersimpan)</h4>
+              <div class="grid-2" style="margin-top:0.5rem; margin-bottom:0.5rem;">
+                <select id="newQBab" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">
+                  ${getAllChapters().map(c => `<option value="${c.id}">Kelas ${c.kelas} - ${c.babNum}: ${c.title}</option>`).join("")}
+                </select>
+                <input type="text" id="newQText" placeholder="Tulis pertanyaan soal pilihan ganda..." style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+              </div>
+              <div class="grid-2" style="margin-bottom:0.5rem;">
                 <input type="text" id="newQOpt0" placeholder="Pilihan A (Kunci Jawaban Benar)" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 <input type="text" id="newQOpt1" placeholder="Pilihan B" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 <input type="text" id="newQOpt2" placeholder="Pilihan C" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
                 <input type="text" id="newQOpt3" placeholder="Pilihan D" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
               </div>
-              <input type="text" id="newQExp" placeholder="Pembahasan jawaban..." style="width:100%; padding:0.45rem; margin-bottom:0.6rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
-              <button class="btn btn-primary btn-sm" onclick="addCustomQuestion()">➕ Simpan Soal ke Bank Soal</button>
+              <input type="text" id="newQExp" placeholder="Pembahasan jawaban singkat..." style="width:100%; padding:0.45rem; margin-bottom:0.6rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+              <button class="btn btn-primary btn-sm" onclick="addCustomQuestion()">➕ Simpan Otomatis ke Bank Soal</button>
             </div>
 
-            <!-- 6. REKAP NILAI & RESET DATA -->
-            <div>
-              <h4>6. Ekspor &amp; Reset Data</h4>
-              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.5rem;">
-                <button class="btn btn-outline btn-sm" onclick="exportRekapCSV()">📥 Unduh Rekap Nilai Asesmen (CSV)</button>
-                <button class="btn btn-danger btn-sm" onclick="resetAllWorkResults()">🗑️ Reset Hasil Pekerjaan Siswa</button>
-                <button class="btn btn-danger btn-sm" onclick="resetToDefault()">⚠️ Reset Semua Data ke Bawaan Awal</button>
+            <!-- 6. REKAP NILAI ASESMEN & EKSPOR CSV -->
+            <div class="materi-block">
+              <h4>6. Rekap Hasil Asesmen Akhir Siswa</h4>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin:0.5rem 0 0.75rem;">
+                <button class="btn btn-success btn-sm" onclick="exportRekapCSV()">📊 Ekspor Rekap Nilai (.CSV)</button>
+                <button class="btn btn-danger btn-sm" onclick="resetAllWorkResults()">🗑️ Reset Semua Hasil Pekerjaan</button>
+                <button class="btn btn-outline btn-sm" onclick="resetToDefault()">♻️ Reset Seluruh Data ke Awal</button>
               </div>
+              ${appState.asesmenHistory.length === 0
+                ? `<p style="font-size:0.82rem; color:var(--text-muted);">Belum ada hasil asesmen terekam.</p>`
+                : `<div style="overflow-x:auto;">
+                    <table style="width:100%; border-collapse:collapse; font-size:0.8rem;">
+                      <thead>
+                        <tr style="background:var(--bg-main); text-align:left;">
+                          <th style="padding:0.45rem;">Nama Siswa</th>
+                          <th style="padding:0.45rem;">Kelas</th>
+                          <th style="padding:0.45rem;">Benar/Total</th>
+                          <th style="padding:0.45rem;">Nilai</th>
+                          <th style="padding:0.45rem;">Tanggal</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${appState.asesmenHistory.map(r => `
+                          <tr style="border-bottom:1px solid var(--border-color);">
+                            <td style="padding:0.45rem;">${escapeHtml(r.studentName)}</td>
+                            <td style="padding:0.45rem;">${escapeHtml(r.kelas)}</td>
+                            <td style="padding:0.45rem;">${r.correct}/${r.total}</td>
+                            <td style="padding:0.45rem;"><strong>${r.score}</strong></td>
+                            <td style="padding:0.45rem;">${escapeHtml(r.date)}</td>
+                          </tr>
+                        `).join("")}
+                      </tbody>
+                    </table>
+                  </div>`
+              }
             </div>
           </div>
         `}
@@ -3731,37 +3787,88 @@
       }
     }
 
-    function lockGuruMode() {
-      appState.isGuruUnlocked = false;
+    function autoSyncGuruProfile() {
+      const n1 = document.getElementById("editGuruName1");
+      const p1 = document.getElementById("editGuruPhotoUrl1");
+      const n2 = document.getElementById("editGuruName2");
+      const p2 = document.getElementById("editGuruPhotoUrl2");
+      const desc = document.getElementById("editGuruDesc");
+      const mot = document.getElementById("editGuruMotivasi");
+      const vis = document.getElementById("editGuruVisi");
+      const pin = document.getElementById("editGuruPin");
+
+      if (n1 && n1.value.trim()) appState.teacherProfile.name = n1.value.trim();
+      if (p1) appState.teacherProfile.photoDataUrl = p1.value.trim();
+      if (n2 && n2.value.trim()) appState.teacherProfile.coTeacherName = n2.value.trim();
+      if (p2) appState.teacherProfile.coTeacherPhotoUrl = p2.value.trim();
+      if (desc) appState.teacherProfile.deskripsi = desc.value.trim();
+      if (mot) appState.teacherProfile.motivasi = mot.value.trim();
+      if (vis) appState.teacherProfile.visi = vis.value.trim();
+      if (pin && pin.value.trim().length >= 4) appState.guruPin = pin.value.trim();
+
+      saveState();
+      const statusEl = document.getElementById("autoSaveGuruStatus");
+      if (statusEl) statusEl.textContent = "✓ Tersimpan otomatis (" + new Date().toLocaleTimeString("id-ID") + ")";
+    }
+
+    function autoSyncAdminDrive(key, val) {
+      appState.administrasi[key] = (val || "").trim();
+      saveState();
+      const statusEl = document.getElementById("autoSaveDriveStatus");
+      if (statusEl) statusEl.textContent = "✓ Link drive tersimpan otomatis (" + new Date().toLocaleTimeString("id-ID") + ")";
+    }
+
+    function deleteAnnouncementItem(annId) {
+      appState.announcements = appState.announcements.filter(a => a.id !== annId);
       saveState();
       document.getElementById("mainContent").innerHTML = renderPengaturan();
     }
 
-    function saveGuruProfileChanges() {
-      const name1 = document.getElementById("editGuruName1").value.trim();
-      const photoUrl1 = document.getElementById("editGuruPhotoUrl1").value.trim();
-      const name2 = document.getElementById("editGuruName2").value.trim();
-      const photoUrl2 = document.getElementById("editGuruPhotoUrl2").value.trim();
-      if (name1) appState.teacherProfile.name = name1;
-      appState.teacherProfile.photoDataUrl = photoUrl1;
-      if (name2) appState.teacherProfile.coTeacherName = name2;
-      appState.teacherProfile.coTeacherPhotoUrl = photoUrl2;
-      appState.teacherProfile.deskripsi = document.getElementById("editGuruDesc").value.trim();
-      appState.teacherProfile.motivasi = document.getElementById("editGuruMotivasi").value.trim();
-      appState.teacherProfile.visi = document.getElementById("editGuruVisi").value.trim();
-      const newPin = document.getElementById("editGuruPin").value.trim();
-      if (newPin.length >= 4) appState.guruPin = newPin;
+    function deleteDokumentasiItem(docId) {
+      appState.dokumentasi = appState.dokumentasi.filter(d => d.id !== docId);
       saveState();
-      alert("Profil guru, link URL foto, dan PIN berhasil diperbarui.");
+      document.getElementById("mainContent").innerHTML = renderPengaturan();
+    }
+
+    function handleDocFileAutoUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const titleEl = document.getElementById("docTitle");
+      const catEl = document.getElementById("docCategory");
+      const dateEl = document.getElementById("docDate");
+      const descEl = document.getElementById("docDesc");
+      const title = (titleEl && titleEl.value.trim()) ? titleEl.value.trim() : file.name.replace(/\.[^/.]+$/, "");
+
+      const reader = new FileReader();
+      reader.onload = e => {
+        appState.dokumentasi.unshift({
+          id: "dok-" + Date.now(),
+          title,
+          category: catEl ? catEl.value : "Praktik komputer",
+          date: (dateEl && dateEl.value) ? dateEl.value : new Date().toISOString().slice(0, 10),
+          desc: (descEl && descEl.value.trim()) ? descEl.value.trim() : "Dokumentasi kegiatan pembelajaran Informatika SMPN 1 Tlogomulyo.",
+          mediaType: "image",
+          mediaUrl: e.target.result
+        });
+        saveState();
+        alert("Foto dokumentasi berhasil diunggah dan langsung tersimpan otomatis.");
+        document.getElementById("mainContent").innerHTML = renderPengaturan();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveGuruProfileChanges() {
+      autoSyncGuruProfile();
+      alert("Profil guru, link URL foto, dan PIN tersimpan otomatis dan langsung diterapkan.");
     }
 
     function saveAdminDriveLinks() {
       ADMIN_META.forEach(m => {
-        const val = document.getElementById(`adminUrl_${m.key}`).value.trim();
-        appState.administrasi[m.key] = val;
+        const el = document.getElementById(`adminUrl_${m.key}`);
+        if (el) appState.administrasi[m.key] = el.value.trim();
       });
       saveState();
-      alert("Semua tautan Google Drive administrasi berhasil disimpan.");
+      alert("Semua tautan Google Drive administrasi tersimpan otomatis.");
     }
 
     function addNewAnnouncement() {
@@ -3775,7 +3882,7 @@
         body
       });
       saveState();
-      alert("Pengumuman baru berhasil dipublikasikan.");
+      alert("Pengumuman baru berhasil disimpan otomatis.");
       document.getElementById("mainContent").innerHTML = renderPengaturan();
     }
 
@@ -3801,8 +3908,8 @@
           mediaUrl: finalUrl
         });
         saveState();
-        alert("Dokumentasi berhasil ditambahkan ke galeri.");
-        navigate("dokumentasi");
+        alert("Dokumentasi berhasil disimpan otomatis ke galeri.");
+        document.getElementById("mainContent").innerHTML = renderPengaturan();
       };
 
       if (fileInput.files && fileInput.files[0]) {
@@ -3833,7 +3940,13 @@
         exp: exp || "Jawaban benar adalah opsi A sesuai materi bab terkait."
       });
       saveState();
-      alert("Soal baru berhasil ditambahkan ke bank soal.");
+      alert("Soal baru berhasil disimpan otomatis ke bank soal.");
+      document.getElementById("mainContent").innerHTML = renderPengaturan();
+    }
+
+    function lockGuruMode() {
+      appState.isGuruUnlocked = false;
+      saveState();
       document.getElementById("mainContent").innerHTML = renderPengaturan();
     }
 
