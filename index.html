@@ -1182,16 +1182,18 @@
     /* ========================================================================
        A. KONFIGURASI ADMINISTRASI GOOGLE DRIVE (TERPUSAT)
        ======================================================================== */
+    const DEFAULT_DRIVE_URL = "https://drive.google.com/drive/folders/1uSElFf_gwNJY6Y48KWamdWZn_ejdhCUN?usp=drive_link";
+
     const DEFAULT_ADMINISTRASI = {
-      kaldik: "",
-      rincianWaktu: "",
-      atp: "",
-      kktp: "",
-      prota: "",
-      promes: "",
-      modulAjar: "",
-      lkpd: "",
-      lampiran: ""
+      kaldik: DEFAULT_DRIVE_URL,
+      rincianWaktu: DEFAULT_DRIVE_URL,
+      atp: DEFAULT_DRIVE_URL,
+      kktp: DEFAULT_DRIVE_URL,
+      prota: DEFAULT_DRIVE_URL,
+      promes: DEFAULT_DRIVE_URL,
+      modulAjar: DEFAULT_DRIVE_URL,
+      lkpd: DEFAULT_DRIVE_URL,
+      lampiran: DEFAULT_DRIVE_URL
     };
 
     const ADMIN_META = [
@@ -2077,17 +2079,18 @@
       teacherProfile: {
         name: "MUHAMAD KHOMSIN, S.Kom.",
         gelar: "Sarjana Komputer (S.Kom.)",
+		namePhotoUrl: "https://6af31553926b60443dfa2efa.imgix.net/sandbox/Untitled%20Design%20(1).png",
         coTeacherName: "Anggara Restu Aji, S.Ak",
         coTeacherGelar: "Sarjana Akuntansi (S.Ak)",
-        coTeacherPhotoUrl: "",
+        coTeacherPhotoUrl: "https://6af31553926b60443dfa2efa.imgix.net/sandbox/restu.png",
         mapel: "Informatika",
         sekolah: "SMP Negeri 1 Tlogomulyo",
-        photoDataUrl: "",
+        photoDataUrl: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80",
         deskripsi: "Tim pendidik mata pelajaran Informatika di SMP Negeri 1 Tlogomulyo yang berdedikasi mengembangkan pembelajaran berbasis berpikir komputasional, literasi digital, dan proyek teknologi kreatif sesuai Kurikulum Merdeka.",
         motivasi: "Membekali peserta didik bukan sekadar menjadi pengguna teknologi yang pasif, melainkan kreator digital yang bernalar kritis, beretika, dan siap menghadapi tantangan masa depan.",
         visi: "Mewujudkan ekosistem pembelajaran Informatika yang kolaboratif, menyenangkan, dan berdampak nyata bagi pembentukan generasi cerdas teknologi di SMP Negeri 1 Tlogomulyo."
       },
-      guruPin: "123456",
+      guruPin: "Muhammad*1",
       isGuruUnlocked: false,
       administrasi: { ...DEFAULT_ADMINISTRASI },
       completedMaterials: [],
@@ -2116,12 +2119,12 @@
       dokumentasi: [
         {
           id: "dok-1",
-          title: "Praktik Pemrograman Visual Scratch Kelas VII",
+          title: "Praktik Pemrograman Visual Scratch",
           category: "Kegiatan coding dan pemrograman",
           date: "2026-09-14",
-          desc: "Peserta didik kelas VII merancang animasi interaktif sederhana menggunakan blok Motion, Control, dan Sound di Laboratorium Komputer.",
+          desc: "Peserta didik merancang animasi interaktif sederhana menggunakan blok Motion, Control, dan Sound di Laboratorium Komputer.",
           mediaType: "image",
-          mediaUrl: ""
+          mediaUrl: "https://6af31553926b60443dfa2efa.imgix.net/sandbox/lab1.jpg"
         },
         {
           id: "dok-2",
@@ -2130,7 +2133,7 @@
           date: "2026-10-02",
           desc: "Kegiatan analisis data dan pembuatan visualisasi grafik menggunakan aplikasi lembar kerja.",
           mediaType: "image",
-          mediaUrl: ""
+          mediaUrl: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80"
         },
         {
           id: "dok-3",
@@ -2139,7 +2142,7 @@
           date: "2026-10-20",
           desc: "Presentasi proyek poster digital mengenai etika bermedia sosial dan perlindungan data pribadi.",
           mediaType: "image",
-          mediaUrl: ""
+          mediaUrl: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
         },
         {
           id: "dok-4",
@@ -2148,7 +2151,7 @@
           date: "2026-11-10",
           desc: "Evaluasi capaian pembelajaran Informatika menggunakan perangkat digital sekolah.",
           mediaType: "image",
-          mediaUrl: ""
+          mediaUrl: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
         }
       ],
       customMaterials: [],
@@ -2166,11 +2169,27 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
         const parsed = JSON.parse(raw);
+        const mergedTeacher = { ...DEFAULT_STATE.teacherProfile, ...(parsed.teacherProfile || {}) };
+        if (!mergedTeacher.photoDataUrl) mergedTeacher.photoDataUrl = DEFAULT_STATE.teacherProfile.photoDataUrl;
+        if (!mergedTeacher.coTeacherPhotoUrl) mergedTeacher.coTeacherPhotoUrl = DEFAULT_STATE.teacherProfile.coTeacherPhotoUrl;
+
+        const mergedAdmin = { ...DEFAULT_ADMINISTRASI, ...(parsed.administrasi || {}) };
+        Object.keys(DEFAULT_ADMINISTRASI).forEach(k => {
+          if (!mergedAdmin[k]) mergedAdmin[k] = DEFAULT_DRIVE_URL;
+        });
+
+        const defaultDokMap = Object.fromEntries(DEFAULT_STATE.dokumentasi.map(d => [d.id, d.mediaUrl]));
+        const mergedDok = (parsed.dokumentasi || DEFAULT_STATE.dokumentasi).map(d => ({
+          ...d,
+          mediaUrl: d.mediaUrl || defaultDokMap[d.id] || "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
+        }));
+
         return {
           ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
           ...parsed,
-          teacherProfile: { ...DEFAULT_STATE.teacherProfile, ...(parsed.teacherProfile || {}) },
-          administrasi: { ...DEFAULT_ADMINISTRASI, ...(parsed.administrasi || {}) },
+          teacherProfile: mergedTeacher,
+          administrasi: mergedAdmin,
+          dokumentasi: mergedDok,
           studentProfile: { ...DEFAULT_STATE.studentProfile, ...(parsed.studentProfile || {}) }
         };
       } catch (e) {
@@ -2541,25 +2560,18 @@
     }
 
     /* ========================================================================
-       G. RENDER HALAMAN 2: PROFIL GURU (SUB-MENU EDIT FOTO / EDIT DI PENGATURAN)
+       G. RENDER HALAMAN 2: PROFIL GURU (FOTO LANGSUNG TAMPIL)
        ======================================================================== */
     function renderProfilGuru() {
       const t = appState.teacherProfile;
       const coName = t.coTeacherName || "Anggara Restu Aji, S.Ak";
       const coGelar = t.coTeacherGelar || "Sarjana Akuntansi (S.Ak)";
-      const avatarHtml = t.photoDataUrl
-        ? `<img src="${escapeHtml(t.photoDataUrl)}" alt="Foto ${escapeHtml(t.name)}" onerror="this.onerror=null;this.src='https://placehold.co/165x165/112240/00d4ff?text=Guru+1';" style="width:165px; height:165px; border-radius:50%; object-fit:cover; border:4px solid var(--cyan-accent); box-shadow:var(--shadow-md);" />`
-        : `<div style="width:165px; height:165px; border-radius:50%; background:linear-gradient(135deg, var(--navy-800), var(--electric-blue)); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; border:4px solid var(--cyan-accent); margin:0 auto;">
-            <span style="font-size:3rem;">👨‍🏫</span>
-            <span style="font-size:0.7rem; opacity:0.85;">Placeholder Foto</span>
-           </div>`;
+      const photo1 = t.photoDataUrl || DEFAULT_STATE.teacherProfile.photoDataUrl;
+      const photo2 = t.coTeacherPhotoUrl || DEFAULT_STATE.teacherProfile.coTeacherPhotoUrl;
 
-      const coAvatarHtml = t.coTeacherPhotoUrl
-        ? `<img src="${escapeHtml(t.coTeacherPhotoUrl)}" alt="Foto ${escapeHtml(coName)}" onerror="this.onerror=null;this.src='https://placehold.co/165x165/112240/00d4ff?text=Guru+2';" style="width:165px; height:165px; border-radius:50%; object-fit:cover; border:4px solid var(--cyan-accent); box-shadow:var(--shadow-md);" />`
-        : `<div style="width:165px; height:165px; border-radius:50%; background:linear-gradient(135deg, var(--navy-800), #0d9488); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; border:4px solid var(--cyan-accent); margin:0 auto;">
-            <span style="font-size:3rem;">👨‍🏫</span>
-            <span style="font-size:0.7rem; opacity:0.85;">Placeholder Foto</span>
-           </div>`;
+      const avatarHtml = `<img src="${escapeHtml(photo1)}" alt="Foto ${escapeHtml(t.name)}" onerror="this.onerror=null;this.src='https://placehold.co/165x165/112240/00d4ff?text=Muhamad+Khomsin';" style="width:165px; height:165px; border-radius:50%; object-fit:cover; border:4px solid var(--cyan-accent); box-shadow:var(--shadow-md);" />`;
+
+      const coAvatarHtml = `<img src="${escapeHtml(photo2)}" alt="Foto ${escapeHtml(coName)}" onerror="this.onerror=null;this.src='https://placehold.co/165x165/112240/00d4ff?text=Anggara+Restu';" style="width:165px; height:165px; border-radius:50%; object-fit:cover; border:4px solid var(--cyan-accent); box-shadow:var(--shadow-md);" />`;
 
       return `
         <div class="section-header">
@@ -3346,14 +3358,11 @@
 
         <div class="gallery-grid">
           ${list.map((item) => {
+            const fallbackImg = "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80";
+            const imgSrc = item.mediaUrl || fallbackImg;
             const mediaHtml = item.mediaType === "video" && item.mediaUrl
               ? `<video src="${escapeHtml(item.mediaUrl)}" style="width:100%;height:170px;object-fit:cover;"></video>`
-              : item.mediaUrl
-                ? `<img src="${escapeHtml(item.mediaUrl)}" alt="${escapeHtml(item.title)}" style="width:100%;height:170px;object-fit:cover;" />`
-                : `<div style="text-align:center; padding:1rem;">
-                    <div style="font-size:2.3rem;">${item.mediaType === 'video' ? '🎬' : '🖼️'}</div>
-                    <div style="font-size:0.75rem; color:var(--cyan-accent); margin-top:0.25rem;">Placeholder Dokumentasi</div>
-                   </div>`;
+              : `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='https://placehold.co/600x400/112240/00d4ff?text=Dokumentasi+Informatika';" style="width:100%;height:170px;object-fit:cover;" />`;
 
             return `
               <div class="gallery-card">
@@ -3381,15 +3390,11 @@
       if (!item) return;
       const prevId = idx > 0 ? appState.dokumentasi[idx - 1].id : appState.dokumentasi[appState.dokumentasi.length - 1].id;
       const nextId = idx < appState.dokumentasi.length - 1 ? appState.dokumentasi[idx + 1].id : appState.dokumentasi[0].id;
+      const imgSrc = item.mediaUrl || "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80";
 
       const mediaPreview = item.mediaType === "video" && item.mediaUrl
         ? `<video src="${escapeHtml(item.mediaUrl)}" controls style="width:100%;max-height:380px;border-radius:8px;background:#000;"></video>`
-        : item.mediaUrl
-          ? `<img src="${escapeHtml(item.mediaUrl)}" alt="${escapeHtml(item.title)}" style="width:100%;max-height:380px;object-fit:contain;border-radius:8px;background:#0a192f;" />`
-          : `<div style="height:240px;background:var(--navy-800);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;">
-              <span style="font-size:3.5rem;">📸</span>
-              <p style="font-size:0.85rem;color:var(--cyan-accent);">Foto kegiatan belum diunggah (Placeholder)</p>
-             </div>`;
+        : `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='https://placehold.co/800x500/112240/00d4ff?text=Dokumentasi+Informatika';" style="width:100%;max-height:380px;object-fit:contain;border-radius:8px;background:#0a192f;" />`;
 
       document.getElementById("lightboxContent").innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
