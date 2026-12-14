@@ -1135,6 +1135,11 @@
       <a class="nav-subitem" onclick="navigate('asesmen', '9')">Asesmen Akhir Kelas IX</a>
     </div>
 
+    <!-- GAME INTERAKTIF -->
+    <div class="nav-item" data-route="games" onclick="navigate('games')">
+      <span class="nav-item-left">🎮 Game Interaktif</span>
+    </div>
+
     <div class="nav-section-label">Galeri &amp; Sistem</div>
     <div class="nav-item" data-route="dokumentasi" onclick="navigate('dokumentasi')">
       <span class="nav-item-left">📸 Dokumentasi</span>
@@ -2154,6 +2159,116 @@
           mediaUrl: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
         }
       ],
+      games: [
+        {
+          id: "gm-7-1",
+          kelas: "7",
+          title: "Blockly Games: Maze (Logika Algoritma)",
+          platform: "Blockly Games",
+          topic: "Bab 1: Berpikir Komputasional",
+          desc: "Melatih logika perulangan dan percabangan dengan memandu karakter melewati labirin menggunakan blok visual.",
+          url: "https://blockly.games/maze?lang=id"
+        },
+        {
+          id: "gm-7-2",
+          kelas: "7",
+          title: "Lightbot: Hour of Code",
+          platform: "Lightbot",
+          topic: "Bab 1: Algoritma & Prosedur",
+          desc: "Permainan teka-teki pemrograman untuk menyalakan seluruh ubin biru dengan urutan instruksi dan prosedur.",
+          url: "https://lightbot.com/hour-of-code.html"
+        },
+        {
+          id: "gm-7-3",
+          kelas: "7",
+          title: "Scratch Studio: Animasi & Gim Dasar",
+          platform: "MIT Scratch",
+          topic: "Bab 1 & 5: Pemrograman Visual",
+          desc: "Eksplorasi proyek interaktif Scratch berbasis blok pergerakan (Motion), kontrol (Control), dan suara (Sound).",
+          url: "https://scratch.mit.edu/explore/projects/games/"
+        },
+        {
+          id: "gm-7-4",
+          kelas: "7",
+          title: "Be Internet Awesome: Interland",
+          platform: "Google",
+          topic: "Bab 3 & 4: Literasi & Keamanan Digital",
+          desc: "Petualangan 4 pulau interaktif untuk belajar anti-hoaks, menjaga privasi sandi, dan etika bermedia sosial.",
+          url: "https://beinternetawesome.withgoogle.com/id_id/interland"
+        },
+        {
+          id: "gm-8-1",
+          kelas: "8",
+          title: "Blockly Games: Music & Bird",
+          platform: "Blockly Games",
+          topic: "Bab 3: Algoritma Pemrograman",
+          desc: "Menyusun komposisi nada menggunakan prosedur fungsi serta melatih logika sudut dan koordinat.",
+          url: "https://blockly.games/music?lang=id"
+        },
+        {
+          id: "gm-8-2",
+          kelas: "8",
+          title: "Cisco Binary Game (Konversi Biner)",
+          platform: "Cisco Learning",
+          topic: "Bab 2: Sistem Bilangan Biner & Desimal",
+          desc: "Tantangan cepat mengonversi bilangan desimal ke biner (0 dan 1) dan sebaliknya secara interaktif.",
+          url: "https://learningcontent.cisco.com/games/binary/index.html"
+        },
+        {
+          id: "gm-8-3",
+          kelas: "8",
+          title: "OzoBlockly Games & Simulator",
+          platform: "Ozobot",
+          topic: "Bab 3: Pemrograman Prosedural & Robotik",
+          desc: "Belajar menyusun blok perintah gerak, lampu LED, dan logika jalur untuk robot pintar Ozobot.",
+          url: "https://ozoblockly.com/editor"
+        },
+        {
+          id: "gm-8-4",
+          kelas: "8",
+          title: "Phishing Quiz: Deteksi Penipuan Siber",
+          platform: "Google Jigsaw",
+          topic: "Bab 5: Keamanan Berinternet",
+          desc: "Simulasi interaktif untuk melatih kejelian membedakan email/tautan asli dan serangan phishing.",
+          url: "https://phishingquiz.withgoogle.com/"
+        },
+        {
+          id: "gm-9-1",
+          kelas: "9",
+          title: "Blockly Games: Turtle & Pond",
+          platform: "Blockly Games",
+          topic: "Bab II: Transisi Visual ke Pemrograman Tekstual",
+          desc: "Menggambar pola geometris dengan loop bersarang dan bertarung logika menggunakan kode JavaScript/blok.",
+          url: "https://blockly.games/turtle?lang=id"
+        },
+        {
+          id: "gm-9-2",
+          kelas: "9",
+          title: "CodeCombat: Petualangan Python",
+          platform: "CodeCombat",
+          topic: "Bab II: Algoritma & Pemrograman Python",
+          desc: "Mempelajari sintaks bahasa pemrograman Python secara nyata melalui permainan RPG strategi.",
+          url: "https://codecombat.com/play"
+        },
+        {
+          id: "gm-9-3",
+          kelas: "9",
+          title: "VisuAlgo: Visualisasi Tree & Graph",
+          platform: "VisuAlgo",
+          topic: "Bab I: Struktur Data Tree & Graph",
+          desc: "Simulasi interaktif traversal struktur data Tree dan pencarian rute terpendek pada Graph.",
+          url: "https://visualgo.net/en/graphds"
+        },
+        {
+          id: "gm-9-4",
+          kelas: "9",
+          title: "Quick, Draw! (Eksplorasi AI & Pola Data)",
+          platform: "Google AI",
+          topic: "Bab III: Literasi Digital & Kecerdasan Artifisial",
+          desc: "Bermain tebak gambar bersama jaringan saraf tiruan untuk memahami cara AI mengenali pola data visual.",
+          url: "https://quickdraw.withgoogle.com/"
+        }
+      ],
       customMaterials: [],
       customQuestions: []
     };
@@ -2190,6 +2305,7 @@
           teacherProfile: mergedTeacher,
           administrasi: mergedAdmin,
           dokumentasi: mergedDok,
+          games: Array.isArray(parsed.games) && parsed.games.length > 0 ? parsed.games : JSON.parse(JSON.stringify(DEFAULT_STATE.games)),
           studentProfile: { ...DEFAULT_STATE.studentProfile, ...(parsed.studentProfile || {}) }
         };
       } catch (e) {
@@ -2326,6 +2442,9 @@
           break;
         case "asesmen":
           container.innerHTML = renderAsesmenSetup(param || "7");
+          break;
+        case "games":
+          container.innerHTML = renderGameInteraktif(param || "Semua");
           break;
         case "dokumentasi":
           container.innerHTML = renderDokumentasi("Semua");
@@ -2492,6 +2611,11 @@
             <div style="font-size:1.45rem; margin-bottom:0.35rem;">📙</div>
             <h3>Kelas IX</h3>
             <p>${countK9} Bab Materi (Tree &amp; Graph, Algoritma C &amp; Python, Literasi Digital Produktif) + Kuis.</p>
+          </div>
+          <div class="card card-hover quick-menu-card" onclick="navigate('games')">
+            <div style="font-size:1.45rem; margin-bottom:0.35rem;">🎮</div>
+            <h3>Game Interaktif</h3>
+            <p>Kumpulan tautan game pembelajaran Informatika interaktif untuk Kelas VII, VIII, dan IX.</p>
           </div>
           <div class="card card-hover quick-menu-card" onclick="navigate('dokumentasi')">
             <div style="font-size:1.45rem; margin-bottom:0.35rem;">📸</div>
@@ -3506,6 +3630,91 @@
     }
 
     /* ========================================================================
+       N2. HALAMAN GAME PEMBELAJARAN INTERAKTIF (KELAS VII, VIII, IX)
+       ======================================================================== */
+    function renderGameInteraktif(selectedKelas = "Semua") {
+      const allGames = appState.games || [];
+      const filtered = selectedKelas === "Semua"
+        ? allGames
+        : allGames.filter(g => String(g.kelas) === String(selectedKelas));
+
+      const kelasBadge = (k) => {
+        if (String(k) === "7") return `<span class="badge badge-blue">📘 Kelas VII</span>`;
+        if (String(k) === "8") return `<span class="badge badge-green">📗 Kelas VIII</span>`;
+        return `<span class="badge badge-amber">📙 Kelas IX</span>`;
+      };
+
+      const renderGroupSection = (kelasNum, labelTitle, icon) => {
+        const items = allGames.filter(g => String(g.kelas) === kelasNum);
+        if (items.length === 0) return "";
+        return `
+          <div style="margin-bottom:1.75rem;">
+            <div class="section-header" style="margin-bottom:0.85rem; border-bottom:1px solid var(--border-color); padding-bottom:0.5rem;">
+              <h3 style="font-size:1.08rem; display:flex; align-items:center; gap:0.45rem;">${icon} Game Pembelajaran Interaktif ${labelTitle}</h3>
+              <span class="badge badge-cyan">${items.length} Game</span>
+            </div>
+            <div class="grid-2">
+              ${items.map(g => renderGameCardHtml(g, kelasBadge)).join("")}
+            </div>
+          </div>
+        `;
+      };
+
+      return `
+        <div class="section-header">
+          <div>
+            <span class="badge badge-cyan">Gamifikasi Pembelajaran Informatika</span>
+            <h2 class="section-title" style="margin-top:0.25rem;">🎮 Game Pembelajaran Interaktif (Kelas VII, VIII, IX)</h2>
+            <p style="font-size:0.85rem; color:var(--text-secondary);">Asah logika berpikir komputasional, pemrograman, struktur data, dan keamanan digital melalui permainan edukatif interaktif.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="navigate('pengaturan')">➕ Kelola Link Game (Guru)</button>
+        </div>
+
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.35rem;">
+          <button class="btn ${selectedKelas === 'Semua' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="document.getElementById('mainContent').innerHTML = renderGameInteraktif('Semua')">🎯 Semua Jenjang (${allGames.length})</button>
+          <button class="btn ${selectedKelas === '7' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="document.getElementById('mainContent').innerHTML = renderGameInteraktif('7')">📘 Kelas VII</button>
+          <button class="btn ${selectedKelas === '8' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="document.getElementById('mainContent').innerHTML = renderGameInteraktif('8')">📗 Kelas VIII</button>
+          <button class="btn ${selectedKelas === '9' ? 'btn-primary' : 'btn-outline'} btn-sm" onclick="document.getElementById('mainContent').innerHTML = renderGameInteraktif('9')">📙 Kelas IX</button>
+        </div>
+
+        ${selectedKelas === "Semua"
+          ? `
+            ${renderGroupSection("7", "Kelas VII", "📘")}
+            ${renderGroupSection("8", "Kelas VIII", "📗")}
+            ${renderGroupSection("9", "Kelas IX", "📙")}
+          `
+          : `
+            <div class="grid-2">
+              ${filtered.length === 0
+                ? `<div class="card"><p>Belum ada daftar game untuk jenjang ini.</p></div>`
+                : filtered.map(g => renderGameCardHtml(g, kelasBadge)).join("")
+              }
+            </div>
+          `
+        }
+      `;
+    }
+
+    function renderGameCardHtml(g, kelasBadge) {
+      return `
+        <div class="card card-hover" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem; flex-wrap:wrap;">
+              ${kelasBadge(g.kelas)}
+              <span class="badge badge-cyan">${escapeHtml(g.platform || 'Web Game')}</span>
+            </div>
+            <h3 style="font-size:1.05rem; margin-bottom:0.3rem;">${escapeHtml(g.title)}</h3>
+            <div style="font-size:0.77rem; font-weight:600; color:var(--electric-blue); margin-bottom:0.5rem;">📌 ${escapeHtml(g.topic)}</div>
+            <p style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:1rem;">${escapeHtml(g.desc)}</p>
+          </div>
+          <div style="border-top:1px solid var(--border-color); padding-top:0.75rem;">
+            <a href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">🕹️ Mainkan Game Sekarang ↗</a>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
        O. PENCARIAN MATERI GLOBAL
        ======================================================================== */
     function handleGlobalSearch(keyword) {
@@ -3733,7 +3942,37 @@
               <button class="btn btn-primary btn-sm" onclick="addCustomQuestion()">➕ Simpan Otomatis ke Bank Soal</button>
             </div>
 
-            <!-- 6. REKAP NILAI ASESMEN & EKSPOR CSV -->
+            <!-- 6. KELOLA LINK GAME PEMBELAJARAN INTERAKTIF -->
+            <div class="materi-block">
+              <h4>6. Kelola Link Game Pembelajaran Interaktif (Kelas VII, VIII, IX)</h4>
+              <div class="grid-3" style="margin-top:0.5rem; margin-bottom:0.5rem;">
+                <select id="newGameKelas" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);">
+                  <option value="7">Kelas VII</option>
+                  <option value="8">Kelas VIII</option>
+                  <option value="9">Kelas IX</option>
+                </select>
+                <input type="text" id="newGameTitle" placeholder="Judul Game Pembelajaran" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                <input type="text" id="newGamePlatform" placeholder="Platform (misal: Blockly / Scratch / Quizizz)" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                <input type="text" id="newGameTopic" placeholder="Keterkaitan Bab / Materi" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+                <input type="url" id="newGameUrl" placeholder="https://link-game-interaktif.com" style="padding:0.45rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary); grid-column: span 2;" />
+              </div>
+              <input type="text" id="newGameDesc" placeholder="Deskripsi singkat cara bermain dan tujuan belajar..." style="width:100%; padding:0.45rem; margin-bottom:0.6rem; border-radius:6px; border:1px solid var(--border-color); background:var(--bg-main); color:var(--text-primary);" />
+              <button class="btn btn-primary btn-sm" onclick="addNewGameItem()">🎮 Tambah &amp; Simpan Link Game</button>
+              <div style="margin-top:0.85rem;">
+                ${(appState.games || []).map(gm => `
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.5rem 0.75rem; background:var(--bg-main); border-radius:6px; margin-bottom:0.4rem; font-size:0.82rem;">
+                    <div>
+                      <span class="badge badge-blue">Kelas ${gm.kelas === '7' ? 'VII' : gm.kelas === '8' ? 'VIII' : 'IX'}</span>
+                      <strong>${escapeHtml(gm.title)}</strong>
+                      <span style="color:var(--text-muted);">(${escapeHtml(gm.platform)})</span>
+                    </div>
+                    <button class="btn btn-danger btn-sm" onclick="deleteGameItem('${gm.id}')">Hapus</button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- 7. REKAP NILAI ASESMEN & EKSPOR CSV -->
             <div class="materi-block">
               <h4>6. Rekap Hasil Asesmen Akhir Siswa</h4>
               <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin:0.5rem 0 0.75rem;">
@@ -3924,6 +4163,36 @@
       } else {
         finalizeAdd(urlInput);
       }
+    }
+
+    function addNewGameItem() {
+      const kelas = document.getElementById("newGameKelas").value;
+      const title = document.getElementById("newGameTitle").value.trim();
+      const platform = document.getElementById("newGamePlatform").value.trim() || "Web Interaktif";
+      const topic = document.getElementById("newGameTopic").value.trim() || "Materi Informatika";
+      const url = document.getElementById("newGameUrl").value.trim();
+      const desc = document.getElementById("newGameDesc").value.trim();
+
+      if (!title || !url) return alert("Judul game dan link URL game wajib diisi.");
+      if (!appState.games) appState.games = [];
+      appState.games.push({
+        id: "gm-" + Date.now(),
+        kelas,
+        title,
+        platform,
+        topic,
+        desc: desc || "Game pembelajaran interaktif untuk mengasah kompetensi Informatika.",
+        url
+      });
+      saveState();
+      alert("Link game pembelajaran berhasil ditambahkan dan tersimpan otomatis.");
+      document.getElementById("mainContent").innerHTML = renderPengaturan();
+    }
+
+    function deleteGameItem(gameId) {
+      appState.games = (appState.games || []).filter(g => g.id !== gameId);
+      saveState();
+      document.getElementById("mainContent").innerHTML = renderPengaturan();
     }
 
     function addCustomQuestion() {
